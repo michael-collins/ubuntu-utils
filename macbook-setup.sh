@@ -1,4 +1,3 @@
-cat > ~/macbook-setup-correct.sh << 'SCRIPT_END'
 #!/bin/bash
 
 # MacBook Pro-like Setup Script for Ubuntu 24.04
@@ -58,6 +57,17 @@ sudo systemctl restart keyd
 # Wait a moment for the service to start
 sleep 2
 
+# Configure Command+Tab for app switching
+echo ""
+echo "Configuring Command+Tab for app switching..."
+gsettings set org.gnome.desktop.wm.keybindings switch-applications "['<Super>Tab']"
+gsettings set org.gnome.desktop.wm.keybindings switch-applications-backward "['<Shift><Super>Tab']"
+
+# Configure Command+` for switching windows of same app
+echo "Configuring Command+\` for same-app window switching..."
+gsettings set org.gnome.desktop.wm.keybindings switch-group "['<Super>grave']"
+gsettings set org.gnome.desktop.wm.keybindings switch-group-backward "['<Shift><Super>grave']"
+
 echo ""
 echo "==================================="
 echo "Setup Complete!"
@@ -65,9 +75,52 @@ echo "==================================="
 echo ""
 echo "What was configured:"
 echo "  ✓ Swapped Command (⌘) and Control keys"
-echo "  ✓ Now Cmd+C/Cmd+V work like on macOS!"
+echo "  ✓ Cmd+C/Cmd+V now work like on macOS!"
+echo "  ✓ Cmd+Tab for app switching"
+echo "  ✓ Cmd+\` for switching windows of same app"
 echo ""
-SCRIPT_END
-
-chmod +x ~/macbook-setup-correct.sh
-~/macbook-setup-correct.sh
+echo "IMPORTANT - Complete these manual steps:"
+echo ""
+echo "1. Fix Activities Overview (REQUIRED):"
+echo "   The left Control key now opens Activities Overview because"
+echo "   it's been swapped with Command. To fix this:"
+echo "   - Open 'Tweaks' app"
+echo "   - Go to Keyboard → Overview Shortcut"
+echo "   - Set to 'Right Super' (this prevents accidental activation)"
+echo ""
+echo "2. Configure F3 and F4 keys (Mission Control & Launchpad):"
+echo "   - Open Settings → Keyboard → View and Customize Shortcuts → System"
+echo "   - Assign F3 to 'Show the overview'"
+echo "   - Assign F4 to 'Show all apps'"
+echo ""
+echo "3. Configure screenshot shortcuts (Cmd+Shift+3/4):"
+echo "   - Settings → Keyboard → Screenshots"
+echo "   - 'Take a screenshot' → Cmd+Shift+3"
+echo "   - 'Take a screenshot interactively' → Cmd+Shift+4"
+echo ""
+echo "4. Configure media keys (F7, F8, F9):"
+echo "   - Settings → Keyboard → Sound and Media"
+echo "   - Assign F7 to 'Previous track'"
+echo "   - Assign F8 to 'Play (or play/pause)'"
+echo "   - Assign F9 to 'Next track'"
+echo ""
+echo "5. Terminal copy/paste shortcuts:"
+echo "   - Open Terminal → Menu → Preferences → Shortcuts"
+echo "   - Set Copy to Cmd+C"
+echo "   - Set Paste to Cmd+V"
+echo "   (This also changes interrupt to Cmd+Shift+C)"
+echo ""
+echo "6. Disable touchpad acceleration (optional):"
+echo "   - Open Tweaks → Mouse & Touchpad"
+echo "   - Disable 'Touchpad Acceleration'"
+echo ""
+echo "7. Move Dock to bottom (optional):"
+echo "   - Settings → Ubuntu Desktop → Dock → Position on Screen → Bottom"
+echo ""
+echo "You may need to log out and log back in for changes to take full effect."
+echo ""
+echo "To undo these changes:"
+echo "  sudo systemctl stop keyd"
+echo "  sudo systemctl disable keyd"
+echo "  sudo rm /etc/keyd/default.conf"
+echo ""
